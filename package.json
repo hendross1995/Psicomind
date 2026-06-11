@@ -1,0 +1,17 @@
+{
+  "name": "psicomind",
+  "version": "1.0.0",
+  "description": "App simple de flashcards y juegos cortos para semiología psicopatológica.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "semiología",
+    "flashcards",
+    "psicología"
+  ],
+  "author": "",
+  "license": "MIT"
+}

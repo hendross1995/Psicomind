@@ -3909,9 +3909,10 @@ function markId(list, id) {
 function buildMatchRound() {
   const start = (state.attempts + state.studied.length) % concepts.length;
   const picked = Array.from({ length: MATCH_PAIR_COUNT }, (_, index) => concepts[(start + index) % concepts.length]);
+  const seed = state.attempts + state.studied.length + state.review.length + 31;
   return {
-    terms: shuffle(picked.map(item => ({ id: item.id, label: item.name }))),
-    definitions: shuffle(picked.map(item => ({ id: item.id, label: item.simple || item.definition }))),
+    terms: shuffleRound(picked.map(item => ({ id: item.id, label: item.name })), seed),
+    definitions: shuffleRound(picked.map(item => ({ id: item.id, label: item.simple || item.definition })), seed * 7 + 3),
     selectedTerm: null,
     selectedDefinition: null,
     matched: []
@@ -3988,6 +3989,22 @@ function shuffle(items) {
   for (let i = copy.length - 1; i > 0; i--) {
     const j = (i * 7 + state.studied.length + state.attempts) % (i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function shuffleRound(items, seed) {
+  const copy = [...items];
+  let value = seed;
+  for (let i = copy.length - 1; i > 0; i--) {
+    value = (value * 1103515245 + 12345) & 0x7fffffff;
+    const j = value % (i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  const samePositions = copy.filter((item, index) => item.id === items[index]?.id).length;
+  if (copy.length > 1 && samePositions > 1) {
+    copy.push(copy.shift());
   }
   return copy;
 }

@@ -3852,6 +3852,7 @@ function markStudied(id) {
 
 function markReview(id) {
   if (!state.review.includes(id)) state.review.push(id);
+  state.studied = state.studied.filter(item => item !== id);
   saveState();
   render();
 }
@@ -4055,7 +4056,8 @@ function renderHome() {
     <header class="hero">
       <div>
         <p class="eyebrow">Repaso rápido de semiología</p>
-        <h1>Estudia con tarjetas, preguntas rápidas y casos clínicos.</h1>
+        <h1>Bienvenida a Psicomind</h1>
+        <p class="hero-copy">Un espacio tranquilo para repasar conceptos, practicar preguntas y resolver casos clínicos a tu ritmo.</p>
       </div>
       <div class="hero-actions">
         <button class="primary" data-route="tarjetas">Empezar tarjetas</button>
@@ -4071,7 +4073,10 @@ function renderHome() {
     </section>
     <section class="panel">
       <div class="panel-head">
-        <h2>Siguiente tanda</h2>
+        <div>
+          <h2>Conceptos sugeridos</h2>
+          <p class="panel-copy">Empieza por estas tarjetas pendientes o elige cualquier módulo desde Tarjetas.</p>
+        </div>
         <div class="panel-actions">
           <button class="soft" data-route="juego">Preguntas rápidas</button>
           <button class="soft danger" data-reset-progress>Reiniciar progreso</button>
@@ -4099,6 +4104,13 @@ function renderCards() {
   selectedConceptId = concept.id;
   selectedCardIndex = Math.max(0, list.findIndex(item => item.id === concept.id));
   const isHard = state.hard.includes(concept.id);
+  const isStudied = state.studied.includes(concept.id);
+  const isReview = state.review.includes(concept.id);
+  const status = isReview
+    ? "Para repasar"
+    : isStudied
+      ? "Dominada"
+      : "Sin marcar";
   return `
     ${toolbar("Tarjetas")}
     <section class="card-wrap">
@@ -4108,11 +4120,15 @@ function renderCards() {
         <p>${cardFlipped ? escapeHtml(concept.definition) : "Toca para ver la definición"}</p>
         ${cardFlipped ? `<small>${escapeHtml(concept.example)}</small>` : ""}
       </button>
+      <div class="card-status">
+        <span class="${isStudied ? "ok" : ""}">Estado: <strong>${status}</strong></span>
+        ${isHard ? `<span class="hard">Difícil</span>` : ""}
+      </div>
       <div class="card-actions">
         <button class="soft" data-prev-card>Anterior</button>
-        <button class="primary" data-study="${concept.id}">Lo sé</button>
-        <button class="soft" data-review="${concept.id}">Repasar luego</button>
-        <button class="soft" data-hard="${concept.id}">${isHard ? "Difícil ✓" : "Difícil"}</button>
+        <button class="soft success ${isStudied ? "active" : ""}" data-study="${concept.id}">${isStudied ? "Ya la sé ✓" : "Ya la sé"}</button>
+        <button class="soft warning ${isReview ? "active" : ""}" data-review="${concept.id}">${isReview ? "En repaso ✓" : "Mandar a repaso"}</button>
+        <button class="soft ${isHard ? "active" : ""}" data-hard="${concept.id}">${isHard ? "Difícil ✓" : "Marcar difícil"}</button>
         <button class="soft" data-next-card>Siguiente</button>
       </div>
       <p class="muted">Tarjeta ${selectedCardIndex + 1} de ${list.length || concepts.length}</p>
@@ -4172,6 +4188,7 @@ function renderResult() {
       <span class="result-icon">${result.correct ? "✓" : "!"}</span>
       <h1>${result.correct ? "Correcto" : "A repasar"}</h1>
       <p>Respuesta correcta: <strong>${escapeHtml(result.answer)}</strong></p>
+      ${!result.correct && result.selected ? `<p>Marcaste: <strong>${escapeHtml(result.selected)}</strong></p>` : ""}
       <small>${escapeHtml(result.concept.simple || result.concept.definition)}</small>
       <div class="card-actions">
         <button class="primary" data-route="juego" data-seed="${state.attempts + 1}">Otra pregunta</button>

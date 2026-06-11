@@ -196,8 +196,16 @@ h2 {
 
 .hero h1 {
   max-width: 620px;
-  font-size: clamp(2rem, 5vw, 4.1rem);
-  line-height: 1;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+}
+
+.hero-copy {
+  max-width: 620px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.55;
 }
 
 .primary,
@@ -237,6 +245,25 @@ h2 {
 .soft.danger:hover {
   border-color: #f1b4a9;
   background: #fff4f1;
+}
+
+.soft.success.active,
+.soft.success:hover {
+  border-color: #9bd2b4;
+  background: #eefaf3;
+  color: #2f7051;
+}
+
+.soft.warning.active,
+.soft.warning:hover {
+  border-color: #e7c879;
+  background: #fff8df;
+  color: #765b10;
+}
+
+.soft.active {
+  border-color: #a9d8cd;
+  background: var(--mint);
 }
 
 .wide {
@@ -288,6 +315,12 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.panel-copy {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
 }
 
 .toolbar {
@@ -397,6 +430,39 @@ h2 {
 
 .card-actions.inline {
   margin-top: 0;
+}
+
+.card-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.card-status span {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-status span.ok {
+  border-color: #9bd2b4;
+  background: #eefaf3;
+  color: #2f7051;
+}
+
+.card-status span.hard {
+  border-color: #e7c879;
+  background: #fff8df;
+  color: #765b10;
+  font-weight: 800;
 }
 
 .quiz-card p {
